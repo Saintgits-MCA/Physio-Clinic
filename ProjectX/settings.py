@@ -79,6 +79,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'physio_db',
+        # 'NAME' : 'k5physiodb',
         'USER': 'root',   
         'PASSWORD': 'root',   
         'HOST': 'localhost',                 

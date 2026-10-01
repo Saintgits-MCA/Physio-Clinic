@@ -19,7 +19,7 @@ from django.shortcuts import get_object_or_404, render,redirect # type: ignore
 from django.urls import reverse# type: ignore
 from django.views.decorators.csrf import csrf_exempt# type: ignore
 from .utils.permissions import * # type: ignore
-from x_app.models import *# type: ignore
+from x_app.models import * # type: ignore
 from django.utils.safestring import mark_safe# type: ignore
 from django.contrib import messages # type: ignore
 from django.core.paginator import Paginator # type: ignore
@@ -3626,13 +3626,13 @@ def calendar(request):
     ).select_related("designation").first()
 
     is_admin = allocation and allocation.designation.Designation.lower() == "admin"
-
+    is_receptionist  = allocation and allocation.designation.Designation.lower() == "receptionist"
     # ✅ STAFF SELECTION LOGIC (VERY IMPORTANT)
     if "staff" in request.GET:
         selected_staff = request.GET.get("staff")  # '' means All Staff
     else:
         # first load
-        selected_staff = "" if is_admin else str(staff_id)
+        selected_staff = "" if is_admin or is_receptionist else str(staff_id)
 
     appointments_qs = Appointment.objects.all()
 

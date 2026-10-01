@@ -23,6 +23,7 @@
         .logo {
             width: 20%;
             vertical-align: middle;
+            text-align: right;
         }
 
         .logo img {
@@ -31,7 +32,7 @@
 
         .hospital-info {
             width: 80%;
-            text-align: right;
+            text-align: left;
             vertical-align: middle;
         }
 
@@ -147,13 +148,8 @@
     <!-- HEADER -->
     <table class="letterhead">
         <tr>
-            <td class="logo">
-               
-            </td>
             <td class="hospital-info">
-                <p> {% if hospital.logo %}
-                    <img src="{{ hospital.logo.path }}" alt="{{ hospital.name }}" class="mb-2" style="height:90px;width:150px;">
-                {% endif %}<br>{{ hospital.address }}</p>
+                <p>{{ hospital.address }}</p>
                 <p>
                     Phone: {{ hospital.manager_contact }}
                     {% if hospital.email %} | Email: {{ hospital.email }}{% endif %}
@@ -162,6 +158,11 @@
                     GSTIN: {{ hospital.gst_number }}
                     {% if hospital.registration_number %} | Reg No: {{ hospital.registration_number }}{% endif %}
                 </p>
+            </td>
+            <td class="logo">
+                {% if hospital.logo %}
+                    <img src="{{ hospital.logo.path }}" alt="{{ hospital.name }}" style="height:90px;width:150px;">
+                {% endif %}
             </td>
         </tr>
     </table>

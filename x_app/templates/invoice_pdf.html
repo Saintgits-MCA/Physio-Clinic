@@ -5,142 +5,202 @@
   <meta charset="utf-8">
   <title>Invoice Bill</title>
   <style>
+    * { box-sizing: border-box; }
+
     body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 11pt;
-  color: #333;
-  margin: 0;
-  background: #fff;
-}
-
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 2px solid #0d6efd;
-      padding-bottom: 10px;
-      margin-bottom: 20px;
-      gap: 10px;
-    }
-    .header-left, .header-right {
-      width: 48%;
-    }
-    .header-left h4 { margin: 0 0 5px 0; color: #0d6efd; font-size: 1.1rem; }
-    .header-left p { margin: 2px 0; font-size: 0.9rem; }
-    .header-right { text-align: right; float:right; }
-    .header-right img { height: 70px; width: auto; border-radius: 6px; margin-bottom: 5px; }
-    .header-right h2 { margin: 0; font-size: 1.5rem; color: #0d6efd; }
-    .header-right p { margin: 2px 0; font-size: 0.85rem; }
-
-    .section-title {
-      color: #023e8a;
-      padding: 6px 10px;
-      font-weight: bold;
-      margin-top: 15px;
-      border-radius: 4px 4px 0 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11pt;
+      color: #333;
+      margin: 0;
+      background: #fff;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 5px;
-    }
-    th, td {
-      padding: 10px 8px;
-      font-size: 10pt;
-      border: 1px solid #ccc;
-    }
-    th {
-      color: #023e8a;
-      text-align: center;
-    }
-    td.text-left { text-align: left; }
-    tr:nth-child(even) td { background: #f9f9f9; }
+    /* ===== HEADER ===== */
+    .header-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    .header-table td { border: none; padding: 0; vertical-align: top; }
+    .header-right-cell { width: 100%; text-align: right; }
 
-    .totals {
-      margin-top: 15px;
+    .header-right-table { border-collapse: collapse; margin-left: auto; }
+    .header-right-table td { border: none; padding: 0; vertical-align: middle; }
+    .header-right-table td.hospital-info {
       text-align: right;
-      font-weight: bold;
+      padding-right: 22px;
     }
-    .amount-words {
-      font-weight: normal;
-      font-style: italic;
-      border: 1px dashed #0d6efd;
-      padding: 6px 8px;
-      border-radius: 5px;
-      background: #f8f9fa;
-      display: inline-block;
+    .header-right-table td.logo-cell {
+      padding-left: 22px;
+      white-space: nowrap;
     }
-a {
-  text-decoration:none;
-  color:black;
-}
-   /* ===== FIXED FOOTER ===== */
-.footer {
-  position: fixed;
-  bottom: 10mm;
-  left: 0;
-  right: 0;
-  font-size: 11pt;
-  color: #666;
-}
+    .header-right img { height: 70px; width: auto; display: block; }
+    .header-right .hospital-info p { margin: 1px 0; font-size: 0.82rem; white-space: nowrap; color: #555; line-height: 1.35; }
+    .header-right .hospital-info p.addr-line {
+      font-weight: 700;
+      color: #023e8a;
+      font-size: 1.3rem;
+      letter-spacing: 0.2px;
+    }
 
+    /* ===== CONSULTING DOCTOR ===== */
+    .doctor-info { margin-bottom: 14px; }
+    .doctor-info h4 {
+      margin: 0 0 6px 0;
+      color: #0d6efd;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .doctor-info p { margin: 2px 0; font-size: 0.85rem; color: #555; line-height: 1.4; }
+    .doctor-info p strong { color: #1a1a1a; font-size: 0.95rem; }
 
-/* PRINT-SPECIFIC FIX */
-@media print {
-  .footer {
-    position: fixed;
-  }
-}
+    /* ===== INVOICE META BAR ===== */
+    .invoice-meta {
+      padding: 0 2px 10px 2px;
+      margin-bottom: 2px;
+    }
+    .invoice-meta table { width: 100%; border: none; margin: 0; }
+    .invoice-meta td { border: none; padding: 0; font-size: 0.85rem; color: #023e8a; }
+    .invoice-meta td.right { text-align: right; }
 
-  @page {
-  size: A4;
-  margin-top: 15mm;
-  margin-left: 15mm;
-  margin-right: 15mm;
-  margin-bottom: 30mm; /* footer space */
-}
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+      background: #eef4ff;
+      border-left: 4px solid #0d6efd;
+      color: #023e8a;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 14px;
+      margin-bottom: 0;
+    }
+
+    /* ===== TABLES (general) ===== */
+    table { width: 100%; border-collapse: collapse; margin-top: 0; }
+    th, td { padding: 10px 8px; font-size: 10pt; border: 1px solid #ccc; }
+    th { color: #023e8a; text-align: center; }
+    td.text-left { text-align: left; }
+    td.text-right { text-align: right; }
+
+    /* Patient info table */
+    .patient-table { border: 1px solid #dbe6f5; border-radius: 0 0 6px 6px; overflow: hidden; }
+    .patient-table td { border: 1px solid #dbe6f5; background: #fff; vertical-align: top; }
+    .field-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #202020;
+      margin-bottom: 3px;
+    }
+    .field-value { font-size: 0.92rem; color: #1a1a1a; font-weight: 600; }
+
+    /* Invoice items table */
+    .items-table { border: 1px solid #dbe6f5; border-radius: 0 0 6px 6px; overflow: hidden; }
+    .items-table th {
+      background: #0d6efd;
+      color: #fff;
+      font-weight: 600;
+      border-color: #0d6efd;
+      padding: 10px 8px;
+    }
+    .items-table td { border: 1px solid #dbe6f5; }
+    .items-table tr:nth-child(even) td { background: #f9fbff; }
+    .items-table .total-row td {
+      background: #eef4ff;
+      font-size: 10.5pt;
+      border-color: #dbe6f5;
+    }
+
+    /* ===== SUMMARY (payment + amount in words) ===== */
+    .summary-box {
+      margin-top: 18px;
+      padding: 4px 2px;
+    }
+    .summary-box table { width: 100%; border: none; }
+    .summary-box td { border: none; padding: 5px 0; font-size: 0.9rem; vertical-align: top; }
+    .summary-box td.label { color: #666; width: 150px; font-weight: 600; }
+    .summary-box td.value { color: #1a1a1a; }
+    .summary-box .amount-words-text { font-style: italic; color: #023e8a; }
+
+    a { text-decoration: none; color: black; }
+
+    /* ===== FIXED FOOTER ===== */
+    .footer {
+      position: fixed;
+      bottom: 10mm;
+      left: 0;
+      right: 0;
+      font-size: 9pt;
+      color: #888;
+      border-top: 1px solid #eee;
+      padding-top: 6px;
+    }
+
+    @media print {
+      .footer { position: fixed; }
+    }
+
     @page {
-  size: A4;
-  margin: 15mm;
-}
-
-
+      size: A4;
+      margin-top: 15mm;
+      margin-left: 15mm;
+      margin-right: 15mm;
+      margin-bottom: 30mm; /* footer space */
+    }
   </style>
 </head>
 <body>
 
-  <div class="header row">
-    <div class="header-right col-md-5" style="font-size:18px">
-      <p>{% if hospital.logo %}
-        <img src="{{ hospital.logo.path }}" alt="Hospital Logo" height="185px">
-      {% endif %}<br>
-        {{ hospital.address }}</p>
-      <p>Phone: {{ hospital.manager_contact }} | Email: {{ hospital.email }}</p>
-      <p>Invoice : <strong>{{ invoice.invoice_number }}</strong> | Date: {{ invoice.created_at|date:"d/m/Y" }}</p>
-    </div>
-
-    <div class="header-left col-md-4" style="font-size:13px">
-      <h4>Consulting Doctor</h4>
-      <p style="font-size:14px;"><strong>{{ invoice.doctor.name }}</strong></p>
-      {% if invoice.doctor.address %}<p style="font-size:14px;">{{ invoice.doctor.address }}</p>{% endif %}
-      {% if invoice.doctor.contact %}<p style="font-size:14px;">Contact: {{ invoice.doctor.contact }}</p>{% endif %}
-    </div>
-  </div>
-
-  <div class="section-title">Patient Information</div>
-  <table>
+  <table class="header-table">
     <tr>
-      <td class="text-left"><strong>MR No:</strong> {{ invoice.patient.mr_no }}</td>
-      <td class="text-left"><strong>Name:</strong> {{ invoice.patient.name }}</td>
-      <td class="text-left"><strong>Age:</strong> {{ invoice.patient.age }}</td>
-      <td class="text-left"><strong>Address:</strong> {{ invoice.patient.address }}</td>
+      <td class="header-right-cell">
+        <div class="header-right">
+          <table class="header-right-table">
+            <tr>
+              <td class="hospital-info">
+                <p class="addr-line">{{ hospital.address }}</p>
+                <p>Phone: {{ hospital.manager_contact }} | Email: {{ hospital.email }}</p>
+              </td>
+              {% if hospital.logo %}
+              <td class="logo-cell">
+                <img src="{{ hospital.logo.path }}" alt="Hospital Logo">
+              </td>
+              {% endif %}
+            </tr>
+          </table>
+        </div>
+      </td>
+    </tr>
+  </table>
 
+ 
+
+  <div class="doctor-info">
+    <h4>Consulting Doctor</h4>
+    <p><strong>{{ invoice.doctor.name }}</strong></p>
+    {% if invoice.doctor.address %}<p>{{ invoice.doctor.address }}</p>{% endif %}
+    {% if invoice.doctor.contact %}<p>Contact: {{ invoice.doctor.contact }}</p>{% endif %}
+  </div>
+  <br>
+ <div class="invoice-meta">
+    <table>
+      <tr>
+        <td>Invoice No: <strong>{{ invoice.invoice_number }}</strong></td>
+        <td class="right">Date: <strong>{{ invoice.created_at|date:"d/m/Y" }}</strong></td>
+      </tr>
+    </table>
+  </div>
+  <div class="section-title">Patient Information</div>
+  <table class="patient-table">
+    <tr>
+      <td><div class="field-label">MR No</div><div class="field-value">{{ invoice.patient.mr_no }}</div></td>
+      <td><div class="field-label">Name</div><div class="field-value">{{ invoice.patient.name }}</div></td>
+      <td><div class="field-label">Age</div><div class="field-value">{{ invoice.patient.age }}</div></td>
+      <td><div class="field-label">Address</div><div class="field-value">{{ invoice.patient.address }}</div></td>
     </tr>
   </table>
 
   <div class="section-title">Invoice Items</div>
-  <table>
+  <table class="items-table">
     <thead>
       <tr>
         <th>Sl. No</th>
@@ -150,39 +210,45 @@ a {
         <th>Amount (Rs.)</th>
       </tr>
     </thead>
-<tbody>
-  {% for item in invoice.get_particulars %}
-  <tr>
-    <td>{{ forloop.counter }}</td>
-    <td class="text-left">{{ item.particular }}</td>
-    <td>{{ item.qty }}</td>
-    <td>{{ item.rate }}</td>
-    <td>Rs. {{ item.amount }}</td>
-  </tr>
-  {% endfor %}
-  <tr>
-    <td colspan="4" class="text-left"><strong>Total</strong></td>
-    <td><strong>Rs. {{ invoice.total_amount }}</strong></td>
-  </tr>
-</tbody>
+    <tbody>
+      {% for item in invoice.get_particulars %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td class="text-left">{{ item.particular }}</td>
+        <td>{{ item.qty }}</td>
+        <td>{{ item.rate }}</td>
+        <td class="text-right">Rs. {{ item.amount }}</td>
+      </tr>
+      {% endfor %}
+      <tr class="total-row">
+        <td colspan="4" class="text-left"><strong>Total</strong></td>
+        <td class="text-right"><strong id="grandTotalAmount">Rs. {{ invoice.total_amount }}</strong></td>
+      </tr>
+    </tbody>
   </table>
 
-  <div class="totals">
-  <span style="margin-top:75px;"><p class="mt-5"><strong>Amount In Words:</strong>
-     <span class="amount-words" id="amountInWords">
-       {{ amount_in_words }}
-     </span>
-  </p></span>
+  <div class="summary-box">
+    <table>
+      <tr>
+        <td class="label">Payment Mode</td>
+        <td class="value">{{ invoice.payment_mode }}</td>
+      </tr>
+      <tr>
+        <td class="label">Amount in Words</td>
+        <td class="value amount-words-text" id="amountInWords">{{ amount_in_words }}</td>
+      </tr>
+    </table>
   </div>
-      <p class="text-left"><strong>Payment Mode:</strong> {{ invoice.payment_mode }}</p>
-<footer class="footer" style="margin-bottom:0px;bottom:0px;">
+
+<footer class="footer">
   <center><small>
-    © The Physio Clinic · Visit
-    <a href="https://www.thephysioclinic.co/">www.thephysioclinic.co</a>
+    © Dr NGR Physio Clinic · Visit
+    <a href="https://drngrphysio.com//">drngrphysio.com</a>
   </small></center>
 </footer>
+
 <script>
-   function numberToWords(num) {
+  function numberToWords(num) {
     if (!num || isNaN(num) || num === 0) return "Zero Rupees Only";
 
     const a = [
@@ -210,15 +276,13 @@ a {
   }
 
   document.addEventListener("DOMContentLoaded", function() {
-    // Step 1: Grab the amount from the DOM text instead of Django variable
-    let totalElement = document.querySelector("table tr:last-child td:last-child strong");
+    // Grab the total directly by id (more reliable than positional selectors)
+    let totalElement = document.getElementById("grandTotalAmount");
     if (!totalElement) return;
 
-    // Step 2: Extract numeric value safely (e.g. "Rs. 1,200.50" → "1200.50")
     let totalText = totalElement.textContent || "";
-    let totalNumber = totalText.replace(/[^\d.]/g, ""); // keep only digits and dot
+    let totalNumber = totalText.replace(/[^\d.]/g, "");
 
-    // Step 3: Convert and display
     const total = parseFloat(totalNumber);
     const words = numberToWords(total);
     document.getElementById("amountInWords").textContent = words;
