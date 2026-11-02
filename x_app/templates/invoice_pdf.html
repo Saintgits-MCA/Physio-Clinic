@@ -13,34 +13,61 @@
       color: #333;
       margin: 0;
       background: #fff;
+      line-height: 1.4;
     }
 
     /* ===== HEADER ===== */
-    .header-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-    .header-table td { border: none; padding: 0; vertical-align: top; }
-    .header-right-cell { width: 100%; text-align: right; }
+    .header-table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-bottom: 20px; 
+      border-bottom: 2px solid #0d6efd;
+      padding-bottom: 15px;
+    }
+    .header-table td { 
+      border: none; 
+      padding: 0; 
+      vertical-align: middle; 
+    }
+    
+    /* Logo Cell - Reduced width and padding */
+    .header-logo-cell { 
+      text-align: left; 
+      width: 150px; /* Reduced from 25% to shrink the cell */
+      padding-right: 0px; /* Removed padding */
+    }
+    .header-logo-cell img { 
+      height: 75px; 
+      width: auto; 
+      display: block; 
+    }
 
-    .header-right-table { border-collapse: collapse; margin-left: auto; }
-    .header-right-table td { border: none; padding: 0; vertical-align: middle; }
-    .header-right-table td.hospital-info {
-      text-align: right;
-      padding-right: 22px;
+    /* Info Cell - Pulled left to reduce gap */
+    .header-info-cell { 
+      text-align: center; 
+      /* Negative margin pulls the text block closer to the logo */
+      margin-left: -50px; 
+      /* You can adjust the -50px value (e.g., -30px or -70px) until it looks right */
     }
-    .header-right-table td.logo-cell {
-      padding-left: 22px;
-      white-space: nowrap;
-    }
-    .header-right img { height: 70px; width: auto; display: block; }
-    .header-right .hospital-info p { margin: 1px 0; font-size: 0.82rem; white-space: nowrap; color: #555; line-height: 1.35; }
-    .header-right .hospital-info p.addr-line {
+    .header-info-cell .hospital-name {
+      margin: 0 0 2px 0;
       font-weight: 700;
       color: #023e8a;
-      font-size: 1.3rem;
-      letter-spacing: 0.2px;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
     }
-
+    .header-info-cell p { 
+      margin: 1px 0; 
+      font-size: 0.85rem; 
+      color: #555; 
+      line-height: 1.4;
+      margin-left:30px;
+    }
+  .text-center{
+    text-align:center;
+  }
     /* ===== CONSULTING DOCTOR ===== */
-    .doctor-info { margin-bottom: 14px; }
+    .doctor-info { margin-bottom: 18px; }
     .doctor-info h4 {
       margin: 0 0 6px 0;
       color: #0d6efd;
@@ -74,15 +101,15 @@
       margin-bottom: 0;
     }
 
-    /* ===== TABLES (general) ===== */
+    /* ===== TABLES ===== */
     table { width: 100%; border-collapse: collapse; margin-top: 0; }
     th, td { padding: 10px 8px; font-size: 10pt; border: 1px solid #ccc; }
-    th { color: #023e8a; text-align: center; }
+    th { color: #023e8a; text-align: center; background-color: #f8f9fa; }
     td.text-left { text-align: left; }
     td.text-right { text-align: right; }
 
     /* Patient info table */
-    .patient-table { border: 1px solid #dbe6f5; border-radius: 0 0 6px 6px; overflow: hidden; }
+    .patient-table { border: 1px solid #dbe6f5; border-top: none; overflow: hidden; }
     .patient-table td { border: 1px solid #dbe6f5; background: #fff; vertical-align: top; }
     .field-label {
       font-size: 0.68rem;
@@ -94,7 +121,7 @@
     .field-value { font-size: 0.92rem; color: #1a1a1a; font-weight: 600; }
 
     /* Invoice items table */
-    .items-table { border: 1px solid #dbe6f5; border-radius: 0 0 6px 6px; overflow: hidden; }
+    .items-table { border: 1px solid #dbe6f5; border-top: none; overflow: hidden; }
     .items-table th {
       background: #0d6efd;
       color: #fff;
@@ -110,7 +137,7 @@
       border-color: #dbe6f5;
     }
 
-    /* ===== SUMMARY (payment + amount in words) ===== */
+    /* ===== SUMMARY ===== */
     .summary-box {
       margin-top: 18px;
       padding: 4px 2px;
@@ -134,6 +161,17 @@
       border-top: 1px solid #eee;
       padding-top: 6px;
     }
+    
+    .footer-address {
+      text-align: center;
+      margin-bottom: 6px;
+      color: #555;
+      font-size: 0.85rem;
+      line-height: 1.3;
+    }
+    .footer-address strong {
+      color: #023e8a;
+    }
 
     @media print {
       .footer { position: fixed; }
@@ -144,44 +182,47 @@
       margin-top: 15mm;
       margin-left: 15mm;
       margin-right: 15mm;
-      margin-bottom: 30mm; /* footer space */
+      margin-bottom: 35mm;
+    }
+     .invoice-title {
+      text-align: center;
+      color: #365c96;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 20px 0 15px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
   </style>
 </head>
 <body>
 
+  <!-- Improved Standard Header: Logo Left, Details Centered -->
   <table class="header-table">
     <tr>
-      <td class="header-right-cell">
-        <div class="header-right">
-          <table class="header-right-table">
-            <tr>
-              <td class="hospital-info">
-                <p class="addr-line">{{ hospital.address }}</p>
-                <p>Phone: {{ hospital.manager_contact }} | Email: {{ hospital.email }}</p>
-              </td>
-              {% if hospital.logo %}
-              <td class="logo-cell">
-                <img src="{{ hospital.logo.path }}" alt="Hospital Logo">
-              </td>
-              {% endif %}
-            </tr>
-          </table>
-        </div>
+      {% if hospital.logo %}
+      <td class="header-logo-cell">
+        <img src="{{ hospital.logo.path }}" alt="Hospital Logo">
+      </td>
+      {% endif %}
+      <td class="header-info-cell">
+        <p class="hospital-name">{{ hospital.name }}</p>
+        <p>{{ hospital.address }}</p>
+        <p>Phone: {{ hospital.manager_contact }} &nbsp;|&nbsp; Email: {{ hospital.email }}</p>
       </td>
     </tr>
   </table>
-
- 
-
+ <div class="invoice-title">
+    Invoice Bill
+  </div>
   <div class="doctor-info">
     <h4>Consulting Doctor</h4>
     <p><strong>{{ invoice.doctor.name }}</strong></p>
     {% if invoice.doctor.address %}<p>{{ invoice.doctor.address }}</p>{% endif %}
     {% if invoice.doctor.contact %}<p>Contact: {{ invoice.doctor.contact }}</p>{% endif %}
   </div>
-  <br>
- <div class="invoice-meta">
+<br>
+  <div class="invoice-meta">
     <table>
       <tr>
         <td>Invoice No: <strong>{{ invoice.invoice_number }}</strong></td>
@@ -189,6 +230,7 @@
       </tr>
     </table>
   </div>
+  
   <div class="section-title">Patient Information</div>
   <table class="patient-table">
     <tr>
@@ -213,15 +255,15 @@
     <tbody>
       {% for item in invoice.get_particulars %}
       <tr>
-        <td>{{ forloop.counter }}</td>
+        <td class="text-center">{{ forloop.counter }}</td>
         <td class="text-left">{{ item.particular }}</td>
-        <td>{{ item.qty }}</td>
-        <td>{{ item.rate }}</td>
+        <td class="text-center">{{ item.qty|floatformat:0 }}</td>
+        <td class="text-center">{{ item.rate }}</td>
         <td class="text-right">Rs. {{ item.amount }}</td>
       </tr>
       {% endfor %}
       <tr class="total-row">
-        <td colspan="4" class="text-left"><strong>Total</strong></td>
+        <td colspan="4" class="text-right"><strong>Total</strong></td>
         <td class="text-right"><strong id="grandTotalAmount">Rs. {{ invoice.total_amount }}</strong></td>
       </tr>
     </tbody>
@@ -240,53 +282,52 @@
     </table>
   </div>
 
-<footer class="footer">
+  <footer class="footer">
   <center><small>
     © Dr NGR Physio Clinic · Visit
     <a href="https://drngrphysio.com//">drngrphysio.com</a>
   </small></center>
 </footer>
 
-<script>
-  function numberToWords(num) {
-    if (!num || isNaN(num) || num === 0) return "Zero Rupees Only";
+  <script>
+    function numberToWords(num) {
+      if (!num || isNaN(num) || num === 0) return "Zero Rupees Only";
 
-    const a = [
-      '', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
-      'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'
-    ];
-    const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+      const a = [
+        '', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+        'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'
+      ];
+      const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
 
-    function inWords(n) {
-      if (n < 20) return a[n];
-      if (n < 100) return b[Math.floor(n / 10)] + (n % 10 ? " " + a[n % 10] : "");
-      if (n < 1000) return a[Math.floor(n / 100)] + " Hundred" + (n % 100 ? " " + inWords(n % 100) : "");
-      if (n < 100000) return inWords(Math.floor(n / 1000)) + " Thousand" + (n % 1000 ? " " + inWords(n % 1000) : "");
-      if (n < 10000000) return inWords(Math.floor(n / 100000)) + " Lakh" + (n % 100000 ? " " + inWords(n % 100000) : "");
-      return inWords(Math.floor(n / 10000000)) + " Crore" + (n % 10000000 ? " " + inWords(n % 10000000) : "");
+      function inWords(n) {
+        if (n < 20) return a[n];
+        if (n < 100) return b[Math.floor(n / 10)] + (n % 10 ? " " + a[n % 10] : "");
+        if (n < 1000) return a[Math.floor(n / 100)] + " Hundred" + (n % 100 ? " " + inWords(n % 100) : "");
+        if (n < 100000) return inWords(Math.floor(n / 1000)) + " Thousand" + (n % 1000 ? " " + inWords(n % 1000) : "");
+        if (n < 10000000) return inWords(Math.floor(n / 100000)) + " Lakh" + (n % 100000 ? " " + inWords(n % 100000) : "");
+        return inWords(Math.floor(n / 10000000)) + " Crore" + (n % 10000000 ? " " + inWords(n % 10000000) : "");
+      }
+
+      const parts = num.toString().split(".");
+      const rupees = parseInt(parts[0]) || 0;
+      const paise = parts[1] ? parseInt(parts[1].substring(0, 2)) : 0;
+
+      let words = inWords(rupees) + " Rupees";
+      if (paise > 0) words += " and " + inWords(paise) + " Paise";
+      return words + " Only";
     }
 
-    const parts = num.toString().split(".");
-    const rupees = parseInt(parts[0]) || 0;
-    const paise = parts[1] ? parseInt(parts[1].substring(0, 2)) : 0;
+    document.addEventListener("DOMContentLoaded", function() {
+      let totalElement = document.getElementById("grandTotalAmount");
+      if (!totalElement) return;
 
-    let words = inWords(rupees) + " Rupees";
-    if (paise > 0) words += " and " + inWords(paise) + " Paise";
-    return words + " Only";
-  }
+      let totalText = totalElement.textContent || "";
+      let totalNumber = totalText.replace(/[^\d.]/g, "");
 
-  document.addEventListener("DOMContentLoaded", function() {
-    // Grab the total directly by id (more reliable than positional selectors)
-    let totalElement = document.getElementById("grandTotalAmount");
-    if (!totalElement) return;
-
-    let totalText = totalElement.textContent || "";
-    let totalNumber = totalText.replace(/[^\d.]/g, "");
-
-    const total = parseFloat(totalNumber);
-    const words = numberToWords(total);
-    document.getElementById("amountInWords").textContent = words;
-  });
-</script>
+      const total = parseFloat(totalNumber);
+      const words = numberToWords(total);
+      document.getElementById("amountInWords").textContent = words;
+    });
+  </script>
 </body>
 </html>

@@ -18,34 +18,41 @@
             border-bottom: 3px solid #2f5597;
             padding-bottom: 10px;
             margin-bottom: 20px;
+            border-collapse: collapse;
         }
 
+        /* Logo Cell - Left */
         .logo {
-            width: 20%;
+            width: 1%;
             vertical-align: middle;
-            text-align: right;
+            text-align: left;
+            white-space: nowrap;
+            padding-right: 20px;
         }
 
         .logo img {
-            max-height: 70px;
+            max-height: 75px;
+            width: auto;
         }
 
+        /* Hospital Info Cell - Centered */
         .hospital-info {
-            width: 80%;
-            text-align: left;
             vertical-align: middle;
+            text-align: center;
         }
 
         .hospital-info h1 {
-            margin: 0;
+            margin: 0 0 2px 0;
             font-size: 22px;
             color: #2f5597;
             letter-spacing: 0.5px;
+            font-weight: bold;
         }
 
         .hospital-info p {
             margin: 2px 0;
             font-size: 11px;
+            color: #555;
         }
 
         /* ===== TITLE ===== */
@@ -66,11 +73,14 @@
         }
 
         .section-title {
-            border:0px;
+            border: 0px;
             padding: 6px 10px;
             font-weight: bold;
             font-size: 13px;
             margin: -10px -10px 10px -10px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #ccc;
+            color: #2f5597;
         }
 
         /* ===== PATIENT TABLE ===== */
@@ -118,6 +128,10 @@
         .text-right {
             text-align: right;
         }
+        
+        .text-left {
+            text-align: left;
+        }
 
         .total-row td {
             font-weight: bold;
@@ -133,39 +147,105 @@
             padding-top: 10px;
         }
 
-        /* ===== FOOTER ===== */
+        /* ===== FIXED PDF FOOTER ===== */
         .footer {
-            margin-top: 40px;
-            bottom:0;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #fff;
+            border-top: 1px solid #ccc;
+            padding: 10px 0;
             text-align: center;
-            font-size: 15px;
+            font-size: 0.8rem;
             color: #555;
+            line-height: 1.4;
+            z-index: 1000;
         }
+        
+        .footer-address {
+            margin-bottom: 4px;
+        }
+        .footer-address strong {
+            color: #2f5597;
+            font-size: 0.9rem;
+        }
+        .footer-bottom {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        @media print {
+            .footer {
+                position: fixed;
+                bottom: 0;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin-top: 15mm;
+            margin-left: 15mm;
+            margin-right: 15mm;
+            margin-bottom: 30mm; /* Space for fixed footer */
+        }
+          .header-table td { 
+      border: none; 
+      padding: 0; 
+      vertical-align: middle; 
+    }
+    
+    /* Logo Cell - Reduced width and padding */
+    .header-logo-cell { 
+      text-align: left; 
+      width: 80px; /* Reduced from 25% to shrink the cell */
+      padding-right: 0px; /* Removed padding */
+    }
+    .header-logo-cell img { 
+      height: 75px; 
+      width: auto; 
+      display: block; 
+    }
+
+    /* Info Cell - Pulled left to reduce gap */
+    .header-info-cell { 
+      text-align: center; 
+      /* Negative margin pulls the text block closer to the logo */
+      margin-left: -50px; 
+      /* You can adjust the -50px value (e.g., -30px or -70px) until it looks right */
+    }
+    .header-info-cell .hospital-name {
+      margin: 0 0 2px 0;
+      font-weight: 700;
+      color: #023e8a;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+    }
+    .header-info-cell p { 
+      margin: 1px 0; 
+      font-size: 0.85rem; 
+      color: #555; 
+      line-height: 1.4;
+    }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
-    <table class="letterhead">
-        <tr>
-            <td class="hospital-info">
-                <p>{{ hospital.address }}</p>
-                <p>
-                    Phone: {{ hospital.manager_contact }}
-                    {% if hospital.email %} | Email: {{ hospital.email }}{% endif %}
-                </p>
-                <p>
-                    GSTIN: {{ hospital.gst_number }}
-                    {% if hospital.registration_number %} | Reg No: {{ hospital.registration_number }}{% endif %}
-                </p>
-            </td>
-            <td class="logo">
-                {% if hospital.logo %}
-                    <img src="{{ hospital.logo.path }}" alt="{{ hospital.name }}" style="height:90px;width:150px;">
-                {% endif %}
-            </td>
-        </tr>
-    </table>
+   <table class="header-table">
+    <tr>
+      {% if hospital.logo %}
+      <td class="header-logo-cell">
+        <img src="{{ hospital.logo.path }}" alt="Hospital Logo">
+      </td>
+      {% endif %}
+      <td class="header-info-cell">
+        <p class="hospital-name">{{ hospital.name }}</p>
+        <p>{{ hospital.address }}</p>
+        <p>Phone: {{ hospital.manager_contact }} &nbsp;|&nbsp; Email: {{ hospital.email }}</p>
+      </td>
+    </tr>
+  </table>
+  <hr style="color: #023e8a;">
 
     <!-- TITLE -->
     <div class="report-title">Consolidated Invoice</div>
@@ -196,14 +276,14 @@
 
     <!-- INVOICE DETAILS -->
     <div class="section">
-        <div class="section-title border-0">Invoice Summary</div>
+        <div class="section-title">Invoice Summary</div>
 
         <table class="invoice-table">
             <thead>
                 <tr>
                     <th width="8%">S.No</th>
                     <th width="15%">Date</th>
-                    <th width="20%" style="text-align:left;">Invoice No</th>
+                    <th width="20%">Invoice No</th>
                     <th width="37%">Particulars</th>
                     <th width="20%">Amount (Rs)</th>
                 </tr>
@@ -219,7 +299,7 @@
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="4" class="text-center" style="padding:15px;">
+                    <td colspan="5" class="text-center" style="padding:15px;">
                         No invoices available
                     </td>
                 </tr>
@@ -227,7 +307,7 @@
 
                 <tr class="total-row">
                     <td colspan="4" class="text-right">Grand Total</td>
-                    <td class="text-center">Rs {{ total_amount|floatformat:2 }}</td>
+                    <td class="text-left">Rs {{ total_amount|floatformat:2 }}</td>
                 </tr>
             </tbody>
         </table>
@@ -238,13 +318,13 @@
      <strong>Amount in Words:</strong> {{ amount_in_words|title }} Only
     </div>
 
-    <!-- FOOTER -->
-    <footer class="footer" style="margin-bottom:0px;bottom:0px;">
+   <footer class="footer" style="margin-bottom:0px;bottom:0px;">
   <center><small>
     © The Physio Clinic · Visit
     <a href="https://www.thephysioclinic.co/" style="text-decoration:none">www.thephysioclinic.co</a>
   </small></center>
 </footer>
+
 
 </body>
 </html>
